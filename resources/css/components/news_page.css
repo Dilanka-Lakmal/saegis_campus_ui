@@ -1,0 +1,197 @@
+:root {
+    --saegis-navy: #0a2240;
+    --saegis-blue: #0077c8;      /* Saegis Brand Blue */
+    --saegis-sky: #0099db;       /* Saegis Logo Cyan/Sky Blue */
+    --saegis-green: #16a34a;     /* Saegis Accent Green */
+}
+
+.text-navy { color: var(--saegis-navy); }
+
+/* Hero Section */
+.news-hero-section, .news-article-header {
+    background: linear-gradient(135deg, #071930 0%, #0d3260 100%);
+    color: #fff;
+    padding: 135px 0 65px;
+}
+
+.news-breadcrumb .breadcrumb-item a { color: #7dd3fc; text-decoration: none; }
+.news-breadcrumb .breadcrumb-item.active,
+.news-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: #cbd5e1; }
+
+.news-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--saegis-sky);
+    margin-bottom: 8px;
+}
+
+.news-hero-title { font-size: 2.4rem; font-weight: 800; }
+.news-hero-subtitle { color: #dbeafe; max-width: 680px; }
+
+/* Smart Finder Card */
+.news-finder-wrapper { margin-top: -36px; position: relative; z-index: 10; }
+.news-finder-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.news-search-box { position: relative; }
+.news-search-box .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+.news-search-box input {
+    padding-left: 42px;
+    padding-right: 36px;
+    height: 46px;
+    border-radius: 10px;
+    border-color: #cbd5e1;
+}
+.news-search-box .clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.news-select { height: 46px; border-radius: 10px; border-color: #cbd5e1; }
+.news-search-btn {
+    height: 46px;
+    background: var(--saegis-navy);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+.news-search-btn:hover { background: var(--saegis-blue); color: #fff; }
+
+/* Category Pills */
+.news-category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-pill {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.cat-pill:hover, .cat-pill.active {
+    background: var(--saegis-blue);
+    border-color: var(--saegis-blue);
+    color: #fff;
+}
+
+/* Featured Spotlight Card */
+.featured-news-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+.featured-img-wrap { position: relative; height: 100%; min-height: 340px; }
+.featured-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Replaced Red/Orange with Saegis Sky/Navy Blue */
+.featured-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(135deg, var(--saegis-blue), var(--saegis-sky));
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 119, 200, 0.3);
+}
+.featured-title a {
+    color: var(--saegis-navy);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.6rem;
+}
+.featured-title a:hover { color: var(--saegis-blue); }
+
+/* Replaced Red/Orange Button with Saegis Blue */
+.news-read-btn {
+    background: var(--saegis-blue);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 9px 20px;
+    transition: background 0.2s ease;
+}
+.news-read-btn:hover { background: var(--saegis-navy); color: #fff; }
+
+/* Grid News Cards */
+.news-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(10, 34, 64, 0.1) !important; }
+.news-card-img-link { position: relative; display: block; height: 215px; overflow: hidden; }
+.news-card-img-link img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.news-card:hover .news-card-img-link img { transform: scale(1.05); }
+
+.news-card-category, .news-cat-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 6px;
+}
+.news-card-category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(10, 34, 64, 0.92);
+    color: #fff;
+}
+
+.news-card-body { padding: 20px; flex: 1; }
+.news-card-meta { font-size: 0.8rem; color: #64748b; display: flex; gap: 8px; }
+.news-card-title a {
+    color: var(--saegis-navy);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.12rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.news-card-title a:hover { color: var(--saegis-blue); }
+.news-card-excerpt {
+    font-size: 0.92rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Replaced Red/Orange "Read More >" link with Saegis Blue */
+.news-link-more {
+    color: var(--saegis-blue);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+.news-link-more:hover { color: var(--saegis-navy); }

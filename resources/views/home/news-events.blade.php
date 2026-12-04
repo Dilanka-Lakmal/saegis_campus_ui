@@ -1,128 +1,49 @@
-
 <div class="news-slider">
-  <header class="news-slider__header">
-    <h2 class="news-slider__title">Latest News &amp; Events</h2>
-    <p class="news-slider__subtitle">
-        Find out all the news and events happening at Saegis Campus, from student achievements to upcoming activities.
-    </p>
-</header>
+    <header class="news-slider__header">
+        <h2 class="news-slider__title">Latest News &amp; Events</h2>
+        <p class="news-slider__subtitle">
+            Find out all the news and events happening at Saegis Campus, from student achievements to upcoming activities.
+        </p>
+        <div class="mt-2">
+            <a href="{{ route('news.index') }}" class="news-readmore fw-bold">
+                View All News &amp; Events <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </header>
 
     <div class="news-slider__viewport" id="newsViewport">
         <div class="news-slider__track" id="newsTrack">
 
-            <!-- News 1 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news1.jpg"
-                         alt="Saegis graduation ceremony"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Campus</span>
-                        <time datetime="2026-09-14">14 September 2026</time>
-                    </p>
-                    <h3 class="news-card__title">Saegis holds its 2026 graduation ceremony</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- News 2 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news2.jpg"
-                         alt="Computing students at a hackathon"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Achievement</span>
-                        <time datetime="2026-09-02">2 September 2026</time>
-                    </p>
-                    <h3 class="news-card__title">Computing students place first at national hackathon</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- News 3 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news3.jpg"
-                         alt="Scholarship announcement"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Admissions</span>
-                        <time datetime="2026-08-20">20 August 2026</time>
-                    </p>
-                    <h3 class="news-card__title">New merit scholarships open for 2027 intake</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- News 4 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news4.jpg"
-                         alt="Students participating in a university event"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Events</span>
-                        <time datetime="2026-08-12">12 August 2026</time>
-                    </p>
-                    <h3 class="news-card__title">Students take part in an exciting campus event</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- News 5 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news5.jpg"
-                         alt="Students attending an academic workshop"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Education</span>
-                        <time datetime="2026-08-05">5 August 2026</time>
-                    </p>
-                    <h3 class="news-card__title">New workshops help students develop career skills</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- News 6 -->
-            <article class="news-card">
-                <div class="news-card__thumb">
-                    <img src="images/news/news6.jpg"
-                         alt="Students working together on a project"
-                         loading="lazy" decoding="async">
-                </div>
-                <div class="news-card__body">
-                    <p class="news-meta">
-                        <span class="news-card__category">Student Life</span>
-                        <time datetime="2026-07-25">25 July 2026</time>
-                    </p>
-                    <h3 class="news-card__title">Students showcase their latest academic projects</h3>
-                    <a href="news-details.html" class="news-readmore">
-                        Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
+            @forelse($latestNews as $news)
+                <article class="news-card">
+                    <div class="news-card__thumb">
+                        <a href="{{ route('news.show', $news->slug) }}">
+                            <img src="{{ asset($news->main_image) }}"
+                                 alt="{{ $news->title }}"
+                                 loading="lazy" decoding="async"
+                                 onerror="this.onerror=null; this.src='{{ asset('images/news/news-placeholder.jpg') }}';">
+                        </a>
+                    </div>
+                    <div class="news-card__body">
+                        <p class="news-meta">
+                            <span class="news-card__category">{{ $news->category }}</span>
+                            <time datetime="{{ $news->published_date->format('Y-m-d') }}">
+                                {{ $news->published_date->format('j F Y') }}
+                            </time>
+                        </p>
+                        <h3 class="news-card__title">
+                            <a href="{{ route('news.show', $news->slug) }}" class="text-decoration-none text-inherit">
+                                {{ $news->title }}
+                            </a>
+                        </h3>
+                        <a href="{{ route('news.show', $news->slug) }}" class="news-readmore">
+                            Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            @empty
+                <p class="text-center text-muted py-4">No news articles available at the moment.</p>
+            @endforelse
 
         </div>
     </div>
@@ -146,5 +67,4 @@
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
     </div>
-
 </div>

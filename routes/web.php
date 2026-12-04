@@ -5,15 +5,25 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FacultyController;
 use App\Models\HeroSlide;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NewsController;
+use App\Models\News;
+
 
 // Homepage
 Route::get('/', function () {
     $heroSlides = HeroSlide::where('is_active', true)
-        ->orderBy('order')
+        ->orderBy('id', 'asc')
         ->get();
 
-    return view('home', compact('heroSlides'));
+    $latestNews = News::where('is_published', true)
+        ->orderBy('published_date', 'desc')
+        ->orderBy('id', 'desc')
+        ->take(6)
+        ->get();
+
+    return view('home', compact('heroSlides', 'latestNews'));
 })->name('home');
+
 
 // Faculty pages
 Route::get('/faculty-of-management', [FacultyController::class, 'management'])->name('faculty.management');
@@ -29,3 +39,7 @@ Route::get('/department-of-computing', [DepartmentController::class, 'computing'
 
 // Course details
 Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.show');
+
+//news
+Route::get('/news-events', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news-events/{slug}', [NewsController::class, 'show'])->name('news.show');
