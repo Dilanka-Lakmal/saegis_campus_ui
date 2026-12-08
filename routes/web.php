@@ -1,4 +1,7 @@
 <?php
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
 
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DepartmentController;
@@ -22,11 +25,7 @@ Route::get('/', function () {
         ->take(6)
         ->get();
 
-    $testimonials = Testimonial::where('is_active', true)
-        ->orderBy('sort_order')
-        ->get();
-
-    return view('home', compact('heroSlides', 'latestNews', 'testimonials'));
+    return view('home', compact('heroSlides', 'latestNews'));
 })->name('home');
 
 
