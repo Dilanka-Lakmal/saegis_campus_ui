@@ -1,88 +1,77 @@
-// ==========================================
-// COURSE PAGE SCRIPTS - MEMBER 4
-// Sticky Navigation, Smooth Scroll & Scroll Spy
-// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    const heroSlides = document.querySelectorAll(".hero-slide");
+    const heroDots = document.querySelectorAll(".hero-dot");
 
-document.addEventListener('DOMContentLoaded', function () {
-    const stickyNav = document.getElementById('course_sticky_nav');
-    if (!stickyNav) return;
+    if (!heroSlides.length) return;
 
-    const mainHeader = document.querySelector('.main-header');
-    const navLinks = document.querySelectorAll('#course_sticky_nav .course-nav-item');
-    const allAnchorLinks = document.querySelectorAll('#course_sticky_nav a[href^="#"]');
-    const sections = [];
+    let currentSlide = 0;
+    let slideTimer = null;
 
-    // Dynamically keep sticky nav flush below the main header
-    function syncStickyTop() {
-        const headerHeight = mainHeader ? mainHeader.offsetHeight : 86;
-        stickyNav.style.top = headerHeight + 'px';
+    function nextSlide() {
+        const nextIndex = (currentSlide + 1) % heroSlides.length;
+        showSlide(nextIndex);
     }
 
-    syncStickyTop();
-    window.addEventListener('resize', syncStickyTop);
-
-    // Map nav links to their target DOM sections
-    navLinks.forEach(function (link) {
-        const targetId = link.getAttribute('href');
-        if (targetId && targetId.startsWith('#')) {
-            const section = document.querySelector(targetId);
-            if (section) {
-                sections.push({
-                    link: link,
-                    element: section
-                });
-            }
-        }
-    });
-
-    // Smooth scroll with exact combined header offset for all links (including Apply Now)
-    allAnchorLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                e.preventDefault();
-
-                const headerHeight = mainHeader ? mainHeader.offsetHeight : 86;
-                const stickyHeight = stickyNav.offsetHeight;
-                const totalOffset = headerHeight + stickyHeight + 20;
-
-                const elementTop = targetElement.getBoundingClientRect().top + window.scrollY;
-                window.scrollTo({
-                    top: elementTop - totalOffset,
-                    behavior: 'smooth'
-                });
-
-                // Update URL hash cleanly without browser jump
-                history.pushState(null, '', targetId);
-            }
-        });
-    });
-
-    // Scroll Spy using getBoundingClientRect() (accurate regardless of nested containers)
-    function updateActiveLink() {
-        const headerHeight = mainHeader ? mainHeader.offsetHeight : 86;
-        const stickyHeight = stickyNav.offsetHeight;
-        const triggerOffset = headerHeight + stickyHeight + 40;
-
-        let currentSection = null;
-
-        sections.forEach(function (item) {
-            const rect = item.element.getBoundingClientRect();
-            if (rect.top <= triggerOffset && rect.bottom > triggerOffset) {
-                currentSection = item;
-            }
-        });
-
-        if (currentSection) {
-            navLinks.forEach(function (link) {
-                link.classList.remove('active');
+    // Attach 'ended' listener to ALL video slides dynamically
+    heroSlides.forEach((slide, idx) => {
+        const video = slide.querySelector("video");
+        if (video) {
+            video.removeAttribute("loop");
+            video.addEventListener("ended", function () {
+                if (currentSlide === idx) {
+                    nextSlide();
+                }
             });
-            currentSection.link.classList.add('active');
+        }
+    });
+
+    function showSlide(index) {
+        if (slideTimer) clearTimeout(slideTimer);
+
+        // Pause and reset any playing videos on other slides
+        heroSlides.forEach((slide) => {
+            slide.classList.remove("active");
+            const vid = slide.querySelector("video");
+            if (vid) vid.pause();
+        });
+
+        heroDots.forEach((dot) => dot.classList.remove("active"));
+
+        currentSlide = index;
+        const targetSlide = heroSlides[currentSlide];
+
+        targetSlide.classList.add("active");
+        if (heroDots[currentSlide]) {
+            heroDots[currentSlide].classList.add("active");
+        }
+
+        const slideType = targetSlide.getAttribute("data-type");
+
+        if (slideType === "video") {
+            const targetVideo = targetSlide.querySelector("video");
+            if (targetVideo) {
+                targetVideo.currentTime = 0;
+                targetVideo.play().catch((err) => {
+                    console.log("Video Play Error:", err);
+                    // Fallback timer if browser blocks autoplay
+                    slideTimer = setTimeout(nextSlide, 5000);
+                });
+            }
+        } else {
+            // Only auto-advance if there is more than 1 slide
+            if (heroSlides.length > 1) {
+                const duration = parseInt(targetSlide.getAttribute("data-duration")) || 5000;
+                slideTimer = setTimeout(nextSlide, duration);
+            }
         }
     }
 
-    window.addEventListener('scroll', updateActiveLink, { passive: true });
-    updateActiveLink();
+    heroDots.forEach((dot) => {
+        dot.addEventListener("click", function () {
+            const slideIndex = parseInt(this.getAttribute("data-slide"));
+            showSlide(slideIndex);
+        });
+    });
+
+    showSlide(0);
 });

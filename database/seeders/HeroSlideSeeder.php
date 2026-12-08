@@ -14,7 +14,7 @@ class HeroSlideSeeder extends Seeder
                 'media_type' => 'video',
                 'media_path' => 'videos/campus-hero.mp4',
                 'alt_text'   => null,
-                'badge'      => 'INTAKE NOW OPEN • SEPTEMBER 2027',
+                'badge'      => 'INTAKE NOW OPEN • SEPTEMBER 2026',
                 'title'      => 'Upgrade Your Qualification To A Degree',
                 'subtitle'   => 'Fast-track your career with globally recognized undergraduate degrees, HNDs, and professional diplomas designed for future leaders.',
                 'highlights' => [
@@ -27,6 +27,7 @@ class HeroSlideSeeder extends Seeder
                 'is_modal'   => true,
                 'duration'   => 5000,
                 'order'      => 1,
+                'is_active'  => true,
             ],
             [
                 'media_type' => 'image',
@@ -44,6 +45,7 @@ class HeroSlideSeeder extends Seeder
                 'is_modal'   => true,
                 'duration'   => 5000,
                 'order'      => 2,
+                'is_active'  => true,
             ],
             [
                 'media_type' => 'image',
@@ -61,6 +63,7 @@ class HeroSlideSeeder extends Seeder
                 'is_modal'   => false,
                 'duration'   => 5000,
                 'order'      => 3,
+                'is_active'  => true,
             ],
             [
                 'media_type' => 'image',
@@ -78,14 +81,54 @@ class HeroSlideSeeder extends Seeder
                 'is_modal'   => false,
                 'duration'   => 5000,
                 'order'      => 4,
+                'is_active'  => true,
+            ],
+            // Add Banner 4 (Slide 5) with unique 'order' => 5 and unique 'title'
+            [
+                'media_type' => 'image',
+                'media_path' => 'images/banners/img_004.jpg',
+                'alt_text'   => 'New Saegis Banner',
+                'badge'      => 'NEW PROGRAMME',
+                'title'      => 'Your New Banner Title Here',
+                'subtitle'   => 'Your new banner subtitle here.',
+                'highlights' => [
+                    ['tagline' => 'Tagline', 'text' => 'Course Highlight'],
+                ],
+                'cta_text'   => 'Learn More',
+                'cta_url'    => '#',
+                'is_modal'   => false,
+                'duration'   => 5000,
+                'order'      => 5,
+                'is_active'  => true,
+            ],
+
+            [
+                'media_type' => 'image',
+                'media_path' => 'images/banners/img_005.jpg',
+                'alt_text'   => 'New Saegis Banner',
+                'badge'      => 'NEW PROGRAMME',
+                'title'      => 'Your New Banner2 Title Here',
+                'subtitle'   => 'Your new banner2 subtitle here.',
+                'highlights' => [
+                    ['tagline' => 'Tagline', 'text' => 'Course Highlight'],
+                ],
+                'cta_text'   => 'Learn More',
+                'cta_url'    => '#',
+                'is_modal'   => false,
+                'duration'   => 5000,
+                'order'      => 6,
+                'is_active'  => true,
             ],
         ];
 
         foreach ($slides as $slide) {
             HeroSlide::updateOrCreate(
-                ['title' => $slide['title']], // Checks if a slide with this title exists
-                $slide                        // Updates it if found, creates it if not
+                ['order' => $slide['order']], // Unique slot by display order
+                $slide
             );
         }
+
+        // Remove any leftover rows if you reduced the number of slides in the seeder
+        HeroSlide::where('order', '>', count($slides))->delete();
     }
 }
