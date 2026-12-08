@@ -5,35 +5,14 @@
   <div class="ts-divider"></div>
 
   <div class="ts-stage" id="tsStage">
-
-    <div class="ts-slide active">
-      <p class="ts-quote-text">Taking on the MBA International programme at Saegis Campus was one of the most challenging yet rewarding decisions I've made. It transformed how I approach problems and make decisions today.</p>
-      <div class="ts-avatar"><img src="{{ asset('images/testimonial/darshana-kaldera.jpg') }}" alt="Darshana Caldera"></div>
-      <p class="ts-person-name">Darshana Caldera</p>
-      <p class="ts-person-title">Accountant</p>
-    </div>
-
-    <div class="ts-slide">
-      <p class="ts-quote-text">After a decade in Strategic Maritime Human Capital Management, the Saegis / CCCU MBA let me earn my qualification without a long career hiatus — hands-on, and immediately relevant.</p>
-      <div class="ts-avatar"><img src="{{ asset('images/testimonial/sajith-mahanama.jpg') }}" alt="Sajitha Mahanama"></div>
-      <p class="ts-person-name">Sajitha Mahanama</p>
-      <p class="ts-person-title">Maritime Professional</p>
-    </div>
-
-    <div class="ts-slide">
-      <p class="ts-quote-text">Completing my MBA (International) at Saegis, affiliated with Canterbury Christ Church University, UK, gave me a strong global business perspective and a well-rounded education.</p>
-      <div class="ts-avatar"><img src="{{ asset('images/testimonial/tharaka.jpg') }}" alt="Tharaka Rathnaweera"></div>
-      <p class="ts-person-name">Tharaka Rathnaweera</p>
-      <p class="ts-person-title">Director, Revenue Operations</p>
-    </div>
-
-    <div class="ts-slide">
-      <p class="ts-quote-text">As an engineer, my goal was to gain managerial skills. The program's focus on problem-solving and self-branding was invaluable — I now serve as Director for three companies.</p>
-      <div class="ts-avatar"><img src="{{ asset('images/testimonial/chamoth.png') }}" alt="Chamoth Dhasan Liyanage"></div>
-      <p class="ts-person-name">Chamoth Dhasan Liyanage</p>
-      <p class="ts-person-title">Entry-Level PhD Student, MBA, BEng (Hons)</p>
-    </div>
-
+    @foreach($testimonials as $t)
+      <div class="ts-slide {{ $loop->first ? 'active' : '' }}">
+        <p class="ts-quote-text">{{ $t->quote }}</p>
+        <div class="ts-avatar"><img src="{{ asset($t->photo) }}" alt="{{ $t->name }}"></div>
+        <p class="ts-person-name">{{ $t->name }}</p>
+        <p class="ts-person-title">{{ $t->designation }}</p>
+      </div>
+    @endforeach
   </div>
 
   <div class="ts-controls">
