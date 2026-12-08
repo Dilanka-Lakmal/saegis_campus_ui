@@ -7,6 +7,7 @@ use App\Models\HeroSlide;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
 use App\Models\News;
+use App\Models\Testimonial;
 
 
 // Homepage
@@ -21,8 +22,14 @@ Route::get('/', function () {
         ->take(6)
         ->get();
 
-    return view('home', compact('heroSlides', 'latestNews'));
+    $testimonials = Testimonial::where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('home', compact('heroSlides', 'latestNews', 'testimonials'));
 })->name('home');
+
+
 
 
 // Faculty pages
@@ -43,3 +50,5 @@ Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.
 //news
 Route::get('/news-events', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news-events/{slug}', [NewsController::class, 'show'])->name('news.show');
+
+
