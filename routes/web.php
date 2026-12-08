@@ -1,4 +1,7 @@
 <?php
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
 
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DepartmentController;
@@ -21,7 +24,24 @@ Route::get('/', function () {
         ->take(6)
         ->get();
 
-    return view('home', compact('heroSlides', 'latestNews'));
+    try {
+        $partners = Cache::remember('partners', 600, function () {
+            return Http::timeout(5)
+                ->withHeaders(['apikey' => config('services.supabase.key')])
+                ->get(config('services.supabase.url') . '/rest/v1/partners', [
+                    'select'    => '*',
+                    'is_active' => 'eq.true',
+                    'order'     => 'sort_order.asc',
+                ])
+                ->throw()
+                ->json();
+        });
+    } catch (\Throwable $e) {
+        report($e);
+        $partners = [];
+    }
+
+    return view('home', compact('heroSlides', 'latestNews', 'partners'));
 })->name('home');
 
 
