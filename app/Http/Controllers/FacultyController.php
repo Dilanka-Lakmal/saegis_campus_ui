@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\StaffMember;
+
 class FacultyController extends Controller
 {
     public function management()
@@ -15,14 +17,20 @@ class FacultyController extends Controller
     }
 
     public function computing()
-    {
-        return view('pages.faculties.computing', [
-            'pageBanner' => [
-                'title' => 'Faculty of Computing & Technology',
-                'subtitle' => 'Where technology meets creativity, and possibilities are endless',
-            ],
-        ]);
-    }
+{
+    $staffMembers = StaffMember::where('department', 'computing')
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('pages.faculties.computing', [
+        'pageBanner' => [
+            'title' => 'Faculty of Computing & Technology',
+            'subtitle' => 'Where technology meets creativity, and possibilities are endless',
+        ],
+        'staffMembers' => $staffMembers,
+    ]);
+}
 
     public function graduate()
     {

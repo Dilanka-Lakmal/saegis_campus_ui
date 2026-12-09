@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
 use App\Models\News;
 
+use App\Http\Controllers\StaffController;
+
+Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])
+    ->name('staff.show');
+
 
 // Homepage
 Route::get('/', function () {

@@ -80,174 +80,29 @@
       </p>
     </div>
 
-    <div class="staff-grid" id="staffGrid">
+  
+  
+<div class="staff-grid" id="staffGrid">
+  @foreach ($staffMembers as $member)
+    <article class="staff-card">
+      <div class="staff-photo-wrap">
+        <img src="{{ asset('images/faculty/computing/staff/' . $member->photo) }}"
+             alt="{{ $member->name }}"
+             class="staff-photo" loading="lazy">
+      </div>
+      <div class="staff-info">
+        <span class="staff-number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+        <h3>{{ $member->name }}</h3>
+        <p class="staff-role">{{ $member->role }}</p>
+        <p class="staff-qualifications">{{ $member->qualifications }}</p>
 
-      <!-- Staff 01 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Navoda-Kotugoda.jpg"
-               alt="Mr. Navoda Kotugoda"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">01</span>
-          <h3>Mr. Navoda Kotugoda</h3>
-          <p class="staff-role">Dean - FOCT</p>
-          <p class="staff-qualifications">MSc (CMB), BSc (CMB)</p>
-        </div>
-      </article>
-
-      <!-- Staff 02 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Navodi Sithara.jpeg"
-               alt="Ms. Navodi Sithara"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">02</span>
-          <h3>Ms. Navodi Sithara</h3>
-          <p class="staff-role">Lecturer</p>
-          <p class="staff-qualifications">MSc (Reading), BSc (NSBM)</p>
-        </div>
-      </article>
-
-      <!-- Staff 03 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Tharushi Promodhya.jpeg"
-               alt="Ms. Tharushi Pramodhya"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">03</span>
-          <h3>Ms. Tharushi Pramodhya</h3>
-          <p class="staff-role">Lecturer</p>
-          <p class="staff-qualifications">PhD (Reading), BSc (USJ)</p>
-        </div>
-      </article>
-
-      <!-- Staff 04 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/ms-ashani-gallage.jpg"
-               alt="Ms. Ashani Gallage"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">04</span>
-          <h3>Ms. Ashani Gallage</h3>
-          <p class="staff-role">Lecturer</p>
-          <p class="staff-qualifications">MSc (CSU), BSc (KLN)</p>
-        </div>
-      </article>
-
-      <!-- Staff 05 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Udaya Perera.jpeg"
-               alt="Mr. Udaya Perera"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">05</span>
-          <h3>Mr. Udaya Perera</h3>
-          <p class="staff-role">Lecturer</p>
-          <p class="staff-qualifications">BEng (IIC)</p>
-        </div>
-      </article>
-
-      <!-- Staff 06 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/ms-wasana-manathunga.jpg"
-               alt="Ms. Wasana Manathunga"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">06</span>
-          <h3>Ms. Wasana Manathunga</h3>
-          <p class="staff-role">Lecturer</p>
-          <p class="staff-qualifications">BSc (WUSL)</p>
-        </div>
-      </article>
-
-      <!-- Staff 07 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/mr-janidu-fernando.jpg"
-               alt="Mr. Janidu Fernando"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">07</span>
-          <h3>Mr. Janidu Fernando</h3>
-          <p class="staff-role">Assistant Lecturer</p>
-          <p class="staff-qualifications">PhD (Reading) (PDN), BSc (NSBM)</p>
-        </div>
-      </article>
-
-      <!-- Staff 08 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Abilaas Reganathan.jpeg"
-               alt="Mr. Abilaas Renganathan"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">08</span>
-          <h3>Mr. Abilaas Renganathan</h3>
-          <p class="staff-role">Assistant Lecturer</p>
-          <p class="staff-qualifications">BSc (Herts)</p>
-        </div>
-      </article>
-
-      <!-- Staff 09 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Vidushani Imanthika.jpeg"
-               alt="Ms. Vidushani Imanthika"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">09</span>
-          <h3>Ms. Vidushani Imanthika</h3>
-          <p class="staff-role">Assistant Lecturer (Intermediate)</p>
-          <p class="staff-qualifications">MSc (Reading) (USJ), BSc (Saegis Campus)</p>
-        </div>
-      </article>
-
-      <!-- Staff 10 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/mr-themira-edirisinghe.jpg"
-               alt="Mr. Themira Edirisinghe"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">10</span>
-          <h3>Mr. Themira Edirisinghe</h3>
-          <p class="staff-role">Assistant Lecturer (Intermediate)</p>
-          <p class="staff-qualifications">BSc (NSBM)</p>
-        </div>
-      </article>
-
-      <!-- Staff 11 -->
-      <article class="staff-card">
-        <div class="staff-photo-wrap">
-          <img src="images/faculty/computing/staff/Ajan Sheheran.jpeg"
-               alt="Mr. Ajan Sri Sheheran"
-               class="staff-photo" loading="lazy">
-        </div>
-        <div class="staff-info">
-          <span class="staff-number">11</span>
-          <h3>Mr. Ajan Sri Sheheran</h3>
-          <p class="staff-role">Assistant Lecturer (Intermediate)</p>
-          <p class="staff-qualifications">BIT (Saegis Campus)</p>
-        </div>
-      </article>
-
-    </div>
+        <a href="{{ route('staff.show', $member->slug) }}" class="staff-btn">
+          View Profile <span>→</span>
+        </a>
+      </div>
+    </article>
+  @endforeach
+</div>
 
     <p class="no-results" id="noResults" hidden>
       No academic staff members match your search.
