@@ -4,6 +4,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\StaffController;
 use App\Models\HeroSlide;
 use App\Models\News;
 use App\Models\Testimonial;
@@ -50,6 +51,8 @@ Route::get('/', function () {
 // Faculty pages
 Route::get('/faculty-of-management', [FacultyController::class, 'management'])->name('faculty.management');
 Route::get('/faculty-of-computing', [FacultyController::class, 'computing'])->name('faculty.computing');
+
+Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])->name('staff.show');
 
 Route::get('/postgraduate-courses', [FacultyController::class, 'graduate'])->name('faculty.graduate');
 Route::get('/international-studies', [FacultyController::class, 'international'])->name('faculty.international');
