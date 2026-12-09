@@ -1,21 +1,16 @@
 <?php
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
-
 
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FacultyController;
-use App\Models\HeroSlide;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
-use App\Models\News;
-
 use App\Http\Controllers\StaffController;
-
-Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])
-    ->name('staff.show');
-
+use App\Models\HeroSlide;
+use App\Models\News;
+use App\Models\Testimonial;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Route;
 
 // Homepage
 Route::get('/', function () {
@@ -27,6 +22,10 @@ Route::get('/', function () {
         ->orderBy('published_date', 'desc')
         ->orderBy('id', 'desc')
         ->take(6)
+        ->get();
+
+    $testimonials = Testimonial::where('is_active', true)
+        ->orderBy('sort_order')
         ->get();
 
     try {
@@ -46,13 +45,14 @@ Route::get('/', function () {
         $partners = [];
     }
 
-    return view('home', compact('heroSlides', 'latestNews', 'partners'));
+    return view('home', compact('heroSlides', 'latestNews', 'testimonials', 'partners'));
 })->name('home');
-
 
 // Faculty pages
 Route::get('/faculty-of-management', [FacultyController::class, 'management'])->name('faculty.management');
 Route::get('/faculty-of-computing', [FacultyController::class, 'computing'])->name('faculty.computing');
+
+Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])->name('staff.show');
 
 Route::get('/postgraduate-courses', [FacultyController::class, 'graduate'])->name('faculty.graduate');
 Route::get('/international-studies', [FacultyController::class, 'international'])->name('faculty.international');
@@ -65,6 +65,6 @@ Route::get('/department-of-computing', [DepartmentController::class, 'computing'
 // Course details
 Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.show');
 
-//news
+// News
 Route::get('/news-events', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news-events/{slug}', [NewsController::class, 'show'])->name('news.show');
