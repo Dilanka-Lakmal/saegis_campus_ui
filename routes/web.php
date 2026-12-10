@@ -52,7 +52,10 @@ Route::get('/', function () {
 Route::get('/faculty-of-management', [FacultyController::class, 'management'])->name('faculty.management');
 Route::get('/faculty-of-computing', [FacultyController::class, 'computing'])->name('faculty.computing');
 
-Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])->name('staff.show');
+// Route::get('/faculty/computing/staff/{staff:slug}', [StaffController::class, 'show'])->name('staff.show');
+Route::get('/faculty/{department}/staff/{staff:slug}', [StaffController::class, 'show'])
+    ->whereIn('department', ['computing', 'management'])
+    ->name('staff.show');
 
 Route::get('/postgraduate-courses', [FacultyController::class, 'graduate'])->name('faculty.graduate');
 Route::get('/international-studies', [FacultyController::class, 'international'])->name('faculty.international');
