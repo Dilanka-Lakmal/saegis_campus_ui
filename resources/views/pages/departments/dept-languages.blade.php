@@ -88,7 +88,7 @@
             </div>
 
             <div class="row g-4">
-                @forelse($undergraduateCourses as$course)
+                @forelse($undergraduateCourses as $course)
                     @include('pages.departments.partials.course-card', ['course' => $course])
                 @empty
                     <div class="col-12">
@@ -109,7 +109,7 @@
             </div>
 
             <div class="row g-4">
-                @forelse($certificationCourses as$course)
+                @forelse($certificationCourses as $course)
                     @include('pages.departments.partials.course-card', ['course' => $course])
                 @empty
                     <div class="col-12">
@@ -130,5 +130,16 @@
             </div>
 
             <div class="row g-4">
-                @forelse($diplomaCourses as$course)
-                    @include
+                @forelse($diplomaCourses as $course)
+                    @include('pages.departments.partials.course-card', ['course' => $course])
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">No diploma courses available at the moment.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+
+    </div>
+</section>
+@endsection

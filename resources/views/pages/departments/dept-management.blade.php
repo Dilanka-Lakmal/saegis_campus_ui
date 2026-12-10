@@ -86,7 +86,7 @@
             </div>
 
             <div class="row g-4">
-                @forelse($undergraduateCourses as$course)
+                @forelse($undergraduateCourses as $course)
                     @include('pages.departments.partials.course-card', ['course' => $course])
                 @empty
                     <div class="col-12">
@@ -107,7 +107,7 @@
             </div>
 
             <div class="row g-4">
-                @forelse($topUpCourses as$course)
+                @forelse($topUpCourses as $course)
                     @include('pages.departments.partials.course-card', ['course' => $course])
                 @empty
                     <div class="col-12">
@@ -128,5 +128,37 @@
             </div>
 
             <div class="row g-4">
-                @forelse($hndCourses as$course)
-                    @include('pages.departments.partials.course-card', ['
+                @forelse($hndCourses as $course)
+                    @include('pages.departments.partials.course-card', ['course' => $course])
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">No HND programmes available at the moment.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+
+        <!-- SUBSECTION 4: DIPLOMAS -->
+        <div id="diplomas" class="dept-course-category-block">
+            <div class="category-title-header margin_bottom_40">
+                <h2 class="category-heading">
+                    <i class="fas fa-award me-2 font_light_blue"></i>
+                    Diplomas &amp; <span class="font_light_blue">Professional Certifications</span>
+                </h2>
+                <p class="text-muted fs-15 mt-2 mb-0">Specialized certifications tailored for immediate corporate deployment.</p>
+            </div>
+
+            <div class="row g-4">
+                @forelse($diplomaCourses as $course)
+                    @include('pages.departments.partials.course-card', ['course' => $course])
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">No diploma courses available at the moment.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+
+    </div>
+</section>
+@endsection
