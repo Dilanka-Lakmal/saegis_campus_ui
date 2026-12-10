@@ -88,27 +88,13 @@
             </div>
 
             <div class="row g-4">
-                <!-- 1. BA in English -->
-                <div class="col-xl-3 col-lg-4 col-md-6">
-                    <div class="common_box shadow-sm flex-column h-100 bg-white rounded-3 p-3 d-flex">
-                        <div class="card-img-box margin_bottom_18">
-                            <img src="/images/programs/management/Bachelor-of-Arts-in-English" class="img-fluid rounded-2 w-100" alt="Bachelor of Arts in English" onerror="this.onerror=null;this.src='/images/programs/management/Bachelor-of-Arts-in-English.jpg';">
-                        </div>
-                        <h2 class="margin_bottom_12 text_align_left fs-18 fw-bold font_navy_blue">Bachelor of Arts in English</h2>
-                        <div class="card-full-line margin_bottom_15"></div>
-                        <p class="margin_bottom_20 text_align_justify title_long fs-14 text-secondary">
-                            The BA in English is a well-structured degree designed to develop advanced skills in language, literature, and communication. Students gain strong abilities in critical thinking, academic writing, and literary analysis.
-                        </p>
-                        <div class="w-100 text-center btn_dwn mt-auto pt-3">
-                            <a href="{{ route('courses.show', 'ba-english') }}" class="btn_a overlay text-decoration-none">
-                                <div class="d-flex align-items-center site_btn_navy overlay text_uppercase">
-                                    <div class="inline_block me-2"><div class="btn_circle_white">+</div></div>
-                                    <div class="inline_block"><p class="font_white mb-0 fw-bold fs-12">Read More</p></div>
-                                </div>
-                            </a>
-                        </div>
+                @forelse($undergraduateCourses as$course)
+                    @include('pages.departments.partials.course-card', ['course' => $course])
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">No undergraduate degrees available at the moment.</p>
                     </div>
-                </div>
+                @endforelse
             </div>
         </div>
 
@@ -117,33 +103,19 @@
             <div class="category-title-header margin_bottom_40">
                 <h2 class="category-heading">
                     <i class="fas fa-certificate me-2 font_light_blue"></i>
-                    Certifications & <span class="font_light_blue">Dual Programmes</span>
+                    Certifications &amp; <span class="font_light_blue">Dual Programmes</span>
                 </h2>
                 <p class="text-muted fs-15 mt-2 mb-0">Multi-disciplinary certification programmes blending language proficiency with technical skills.</p>
             </div>
 
             <div class="row g-4">
-                <!-- 1. Dual Certificate in English and IT -->
-                <div class="col-xl-3 col-lg-4 col-md-6">
-                    <div class="common_box shadow-sm flex-column h-100 bg-white rounded-3 p-3 d-flex">
-                        <div class="card-img-box margin_bottom_18">
-                            <img src="/images/programs/management/Bachelor-of-Arts-in-English" class="img-fluid rounded-2 w-100" alt="Dual Certificate in English and IT" onerror="this.onerror=null;this.src='/images/programs/management/Bachelor-of-Arts-in-English.jpg';">
-                        </div>
-                        <h2 class="margin_bottom_12 text_align_left fs-18 fw-bold font_navy_blue">Dual Certificate in English and Information Technology</h2>
-                        <div class="card-full-line margin_bottom_15"></div>
-                        <p class="margin_bottom_20 text_align_justify title_long fs-14 text-secondary">
-                            The Dual Certificate in English and IT offers a unique blend of skills crucial in today's digital world. It equips students with strong communication abilities alongside foundational computing and IT competencies.
-                        </p>
-                        <div class="w-100 text-center btn_dwn mt-auto pt-3">
-                            <a href="{{ route('courses.show', 'dual-certificate-english-it') }}" class="btn_a overlay text-decoration-none">
-                                <div class="d-flex align-items-center site_btn_navy overlay text_uppercase">
-                                    <div class="inline_block me-2"><div class="btn_circle_white">+</div></div>
-                                    <div class="inline_block"><p class="font_white mb-0 fw-bold fs-12">Read More</p></div>
-                                </div>
-                            </a>
-                        </div>
+                @forelse($certificationCourses as$course)
+                    @include('pages.departments.partials.course-card', ['course' => $course])
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">No certification programmes available at the moment.</p>
                     </div>
-                </div>
+                @endforelse
             </div>
         </div>
 
@@ -152,36 +124,11 @@
             <div class="category-title-header margin_bottom_40">
                 <h2 class="category-heading">
                     <i class="fas fa-award me-2 font_light_blue"></i>
-                    Diplomas & <span class="font_light_blue">Specialized Courses</span>
+                    Diplomas &amp; <span class="font_light_blue">Specialized Courses</span>
                 </h2>
                 <p class="text-muted fs-15 mt-2 mb-0">Globally recognized qualifications validating proficiency across language domains.</p>
             </div>
 
             <div class="row g-4">
-                <!-- 1. Diploma in English -->
-                <div class="col-xl-3 col-lg-4 col-md-6">
-                    <div class="common_box shadow-sm flex-column h-100 bg-white rounded-3 p-3 d-flex">
-                        <div class="card-img-box margin_bottom_18">
-                            <img src="/images/programs/management/Bachelor-of-Arts-in-English" class="img-fluid rounded-2 w-100" alt="Diploma in English" onerror="this.onerror=null;this.src='/images/programs/management/Bachelor-of-Arts-in-English.jpg';">
-                        </div>
-                        <h2 class="margin_bottom_12 text_align_left fs-18 fw-bold font_navy_blue">Diploma in English</h2>
-                        <div class="card-full-line margin_bottom_15"></div>
-                        <p class="margin_bottom_20 text_align_justify title_long fs-14 text-secondary">
-                            The Pearson Assured Diploma in English is a prestigious and globally recognized qualification designed to validate candidates' English language proficiency across reading, writing, listening, and speaking.
-                        </p>
-                        <div class="w-100 text-center btn_dwn mt-auto pt-3">
-                            <a href="{{ route('courses.show', 'diploma-english') }}" class="btn_a overlay text-decoration-none">
-                                <div class="d-flex align-items-center site_btn_navy overlay text_uppercase">
-                                    <div class="inline_block me-2"><div class="btn_circle_white">+</div></div>
-                                    <div class="inline_block"><p class="font_white mb-0 fw-bold fs-12">Read More</p></div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-@endsection
+                @forelse($diplomaCourses as$course)
+                    @include
