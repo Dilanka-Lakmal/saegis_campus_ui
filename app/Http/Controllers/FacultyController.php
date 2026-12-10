@@ -7,14 +7,20 @@ use App\Models\StaffMember;
 class FacultyController extends Controller
 {
     public function management()
-    {
-        return view('pages.faculties.management', [
-            'pageBanner' => [
-                'title' => 'Faculty of Management, Humanities & Social Sciences',
-                'subtitle' => "Empowering tomorrow's leaders",
-            ],
-        ]);
-    }
+{
+    $staffMembers = StaffMember::where('department', 'management')
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('pages.faculties.management', [
+        'pageBanner' => [
+            'title' => 'Faculty of Management, Humanities & Social Sciences',
+            'subtitle' => "Empowering tomorrow's leaders",
+        ],
+        'staffMembers' => $staffMembers,
+    ]);
+}
 
     public function computing()
 {

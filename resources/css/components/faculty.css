@@ -529,3 +529,10 @@
   .profile-header { flex-direction: column; text-align: center; }
   .profile-tabs { position: static;}
 }
+
+.staff-card { display: flex; flex-direction: column; }
+.staff-photo-wrap { flex-shrink: 0; }
+.staff-info { display: flex; flex-direction: column; flex: 1; }
+.staff-qualifications { margin-bottom: 14px; }
+.staff-info .staff-btn { margin-top: auto; align-self: flex-start; }
+.staff-info .staff-number { align-self: flex-start; }

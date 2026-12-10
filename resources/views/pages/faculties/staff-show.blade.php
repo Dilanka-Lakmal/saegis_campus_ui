@@ -6,12 +6,11 @@
 <section class="computing-section profile-section">
   <div class="computing-container">
 
-    <a href="{{ url('faculty-of-computing') }}#staff" class="back-link">← Back to Academic Staff</a>
+    <a href="{{ route('faculty.' . $staff->department) }}#staff" class="back-link">← Back to Academic Staff</a>
 
     {{-- Part 1: header --}}
     <div class="profile-header">
-      <img src="{{ asset('images/faculty/computing/staff/' . $staff->photo) }}"
-           alt="{{ $staff->name }}" class="profile-photo">
+      <img src="{{ $staff->photo_url }}" alt="{{ $staff->name }}" class="profile-photo">
       <div>
         <h1>{{ $staff->name }}</h1>
         <p class="staff-role">{{ $staff->role }}</p>

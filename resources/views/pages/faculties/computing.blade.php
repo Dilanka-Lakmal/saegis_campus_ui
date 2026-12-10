@@ -86,9 +86,7 @@
   @foreach ($staffMembers as $member)
     <article class="staff-card">
       <div class="staff-photo-wrap">
-        <img src="{{ asset('images/faculty/computing/staff/' . $member->photo) }}"
-             alt="{{ $member->name }}"
-             class="staff-photo" loading="lazy">
+        <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="staff-photo" loading="lazy">
       </div>
       <div class="staff-info">
         <span class="staff-number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
@@ -96,7 +94,7 @@
         <p class="staff-role">{{ $member->role }}</p>
         <p class="staff-qualifications">{{ $member->qualifications }}</p>
 
-        <a href="{{ route('staff.show', $member->slug) }}" class="staff-btn">
+        <a href="{{ route('staff.show', ['department' => $member->department, 'staff' => $member->slug]) }}" class="staff-btn">
           View Profile <span>→</span>
         </a>
       </div>
