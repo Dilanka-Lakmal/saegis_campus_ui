@@ -6,7 +6,7 @@
       <!-- Column 1: Brand & About -->
       <div class="ft-col ft-col-brand">
         <h2 class="ft-logo">SAEGIS <span>CAMPUS</span></h2>
-        <p class="ft-member">Member of Sakya Group</p>
+        
         <p class="ft-about">Nurturing global leaders with strategic vision, academic integrity, and professional excellence in higher education.</p>
         <div class="ft-socials">
           <a href="https://www.facebook.com/saegis.ac.lk/" class="ft-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
