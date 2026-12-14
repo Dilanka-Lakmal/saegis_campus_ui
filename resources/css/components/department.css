@@ -1,46 +1,50 @@
 /* ==========================================================================
-   DEPARTMENT PAGE STYLES (SAEGIS BRANDED)
+   DEPARTMENT PAGE STYLES (SAEGIS BRANDED - COMPACT REDESIGN)
    ========================================================================== */
 
 /* Section Spacing */
 .dept-section-spacing {
-    padding-top: 50px;
-    padding-bottom: 70px;
+    padding-top: 36px;
+    padding-bottom: 48px;
 }
 
-/* Dual-Tone Main Headings (No Underlines) */
+/* Dual-Tone Main Headings */
 .dept-main-title,
 .dept-dual-title {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 800;
-    color: #093D85; /* Saegis Deep Navy */
+    color: #093D85;
     text-decoration: none !important;
     border: none !important;
 }
 
-/* Category Sub-Headings (No Underlines) */
+/* Category Sub-Headings */
 .category-heading {
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 800;
     color: #093D85;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     text-decoration: none !important;
     border: none !important;
+}
+
+.dept-courses-main-header.margin_bottom_68 {
+    margin-bottom: 32px !important;
 }
 
 /* ==========================================================================
-   FIXED FULLY DISPLAYED STICKY SUB-NAVIGATOR
+   STICKY SUB-NAVIGATOR
    ========================================================================== */
 
 .dept-sticky-nav {
     position: sticky;
-    top: 130px; /* Positioned below fixed website topbar & header */
+    top: 120px;
     z-index: 990;
-    background: #093D85; /* Deep Navy */
-    border-radius: 12px;
-    margin: 15px 0 35px 0;
-    padding: 14px 24px;
-    box-shadow: 0 10px 30px rgba(9, 61, 133, 0.25);
+    background: #093D85;
+    border-radius: 10px;
+    margin: 12px 0 24px 0;
+    padding: 10px 20px;
+    box-shadow: 0 8px 22px rgba(9, 61, 133, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -48,33 +52,32 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     flex-wrap: wrap;
 }
 
 .dept-nav-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     overflow-x: auto;
     padding-bottom: 2px;
 }
 
-/* Navigation Links */
 .dept-nav-item {
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #ffffff;
     text-decoration: none !important;
     white-space: nowrap;
-    padding: 6px 0;
+    padding: 4px 0;
     position: relative;
     transition: color 0.25s ease;
 }
 
 .dept-nav-item:hover,
 .dept-nav-item.active {
-    color: #38bdf8; /* Light Cyan Active */
+    color: #38bdf8;
 }
 
 .dept-nav-item.active::after {
@@ -83,25 +86,24 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: 2.5px;
     background: #38bdf8;
     border-radius: 2px;
 }
 
-/* CTA Action Buttons */
 .dept-nav-cta {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .dept-btn-enquire {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 13.5px;
-    padding: 9px 20px;
-    border-radius: 8px;
+    font-size: 12.5px;
+    padding: 7px 16px;
+    border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     text-decoration: none !important;
     transition: all 0.25s ease;
@@ -113,12 +115,12 @@
 }
 
 .dept-btn-apply {
-    background: #00A8E8; /* Saegis Cyan */
+    background: #00A8E8;
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 13.5px;
-    padding: 9px 22px;
-    border-radius: 8px;
+    font-size: 12.5px;
+    padding: 7px 18px;
+    border-radius: 7px;
     text-decoration: none !important;
     transition: all 0.25s ease;
 }
@@ -129,64 +131,101 @@
 }
 
 /* ==========================================================================
-   PROGRAM CARDS, FULL-WIDTH GRAY LINES & EQUAL BOTTOM BUTTON ALIGNMENT
+   COMPACT COURSE CARDS
    ========================================================================== */
 
-/* Card Elevation & Structure */
 .common_box {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     border: 1px solid #e2e8f0;
+    border-radius: 12px !important;
+    padding: 12px !important;
     min-height: 100%;
 }
 
 .common_box:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(9, 61, 133, 0.12) !important;
+    transform: translateY(-4px);
+    border-color: #00A8E8;
+    box-shadow: 0 10px 24px rgba(9, 61, 133, 0.1) !important;
 }
 
-/* Image Container */
+/* Compact Image Container (Reduced from 180px to 120px) */
 .card-img-box {
-    height: 180px;
+    height: 120px;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 8px;
+    margin-bottom: 10px !important;
 }
 
 .card-img-box img {
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.35s ease;
 }
 
 .common_box:hover .card-img-box img {
     transform: scale(1.05);
 }
 
-/* Full-Width Gray/Black Separator Line Near Edges */
+/* Compact Card Title (2-line clamp for uniform card heights) */
+.common_box h2 {
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Subtle Separator Line */
 .card-full-line {
     width: 100%;
     height: 1px;
-    background-color: #cbd5e1; /* Gray-black subtle line */
+    background-color: #e2e8f0;
     border: none;
-    margin: 8px 0 14px 0;
+    margin: 4px 0 8px 0 !important;
 }
 
-/* Site Navy Button (Hover Cyan Blue) */
+/* Compact Card Description (3-line clamp instead of wall of text) */
+.common_box p.title_long {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    margin-bottom: 12px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Compact Button Wrapper & Pill Button */
+.common_box .btn_dwn {
+    padding-top: 4px !important;
+}
+
 .site_btn_navy {
-    background: #093D85; /* Saegis Navy */
-    border-radius: 30px;
-    padding: 10px 20px;
+    background: #093D85;
+    border-radius: 20px;
+    padding: 7px 14px;
     width: 100%;
     justify-content: center;
     transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .site_btn_navy:hover {
-    background: #00A8E8; /* Saegis Cyan Hover */
+    background: #00A8E8;
+}
+
+.site_btn_navy p {
+    font-size: 11px !important;
+    letter-spacing: 0.4px;
 }
 
 .btn_circle_white {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
+    font-size: 11px;
     border-radius: 50%;
     background: #ffffff;
     color: #093D85;
@@ -196,20 +235,20 @@
     font-weight: bold;
 }
 
-/* Spacing Adjustments */
+/* Category Spacing Adjustments */
 .margin_bottom_40 {
-    margin-bottom: 40px;
+    margin-bottom: 22px !important;
 }
 
 .margin_bottom_90 {
-    margin-bottom: 90px; /* Increased gap between program categories */
+    margin-bottom: 48px !important;
 }
 
-/* Responsive Rules for Small Screens */
+/* Responsive Rules */
 @media (max-width: 991px) {
     .dept-sticky-nav {
         top: 70px;
-        padding: 10px 16px;
+        padding: 8px 14px;
     }
     .dept-nav-wrapper {
         flex-direction: column;

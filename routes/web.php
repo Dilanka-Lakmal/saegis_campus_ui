@@ -11,6 +11,8 @@ use App\Models\Testimonial;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CourseCategoryController;
+
 
 // Homepage
 Route::get('/', function () {
@@ -71,3 +73,11 @@ Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.
 // News
 Route::get('/news-events', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news-events/{slug}', [NewsController::class, 'show'])->name('news.show');
+
+// 1. Click "View details" on a Category Card -> Shows Departments offering that Category
+Route::get('/course-categories/{category}', [CourseCategoryController::class, 'departments'])
+    ->name('categories.departments');
+
+// 2. Click a Department Card -> Shows ONLY that Category's Courses in that Department
+Route::get('/course-categories/{category}/{department}', [CourseCategoryController::class, 'courses'])
+    ->name('categories.department.courses');
