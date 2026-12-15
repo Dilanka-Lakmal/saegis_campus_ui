@@ -1,3 +1,7 @@
+@php
+  $partners = $partners ?? (class_exists(\App\Models\Partner::class) ? \App\Models\Partner::all() : []);
+@endphp
+
 <!-- partners -->
 <section class="pa-section">
   <p class="pa-eyebrow">Global recognition</p>
@@ -8,7 +12,9 @@
   <div class="pa-marquee">
     <ul class="pa-track" id="paTrack">
       @foreach ($partners as $partner)
-        <li class="pa-logo-item"><img src="{{ asset($partner['logo_url']) }}" alt="{{ $partner['name'] }}"></li>
+        <li class="pa-logo-item">
+          <img src="{{ asset(data_get($partner, 'logo_url')) }}" alt="{{ data_get($partner, 'name') }}">
+        </li>
       @endforeach
     </ul>
   </div>
