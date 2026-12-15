@@ -11,6 +11,7 @@ use App\Models\Testimonial;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InternationalProgrammeController;
 use App\Http\Controllers\CourseCategoryController;
 
 
@@ -61,6 +62,10 @@ Route::get('/faculty/{department}/staff/{staff:slug}', [StaffController::class, 
 
 Route::get('/postgraduate-courses', [FacultyController::class, 'graduate'])->name('faculty.graduate');
 Route::get('/international-studies', [FacultyController::class, 'international'])->name('faculty.international');
+
+Route::get('/international-studies/{partner}', [InternationalProgrammeController::class, 'show'])
+    ->where('partner', '[a-z0-9-]+')
+    ->name('international.partner');
 
 // Department pages
 Route::get('/department-of-management', [DepartmentController::class, 'management'])->name('department.management');

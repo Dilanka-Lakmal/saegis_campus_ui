@@ -4,6 +4,7 @@ return [
     'foundation-business'                 => 'A Level 3 international foundation programme that prepares students for higher education in business.',
     'foundation-diploma-it'               => 'A Level 3 foundation in core IT areas, including programming, web development, databases and IT systems.',
     'hnd-business-management'             => 'An internationally recognised Pearson HND in business, equivalent to the first two years of a degree.',
+    'hnd-accounting-finance' => 'BTEC Higher Nationals at Level 4 and 5 offer practical vocational preparation for accounting and financial management roles.',
     'hnd-software-engineering'            => 'In-depth, hands-on training in software development, programming, systems analysis and software engineering principles.',
     'hnd-network-engineering'             => 'Skills to design, implement and manage computer networks, including network security and cloud computing.',
     'hnd-data-analytics'                  => 'Essential skills in data analysis, data management, statistics and business intelligence, with a focus on real-world use.',

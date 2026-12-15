@@ -39,21 +39,25 @@ return [
     ],
     'bsc-business-management' => [
         'department' => 'management',
+        'level'      => 'top-up',
         'title'      => 'BSc (Hons) Business Management',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'bsc-accounting-finance' => [
         'department' => 'management',
+        'level'      => 'top-up',
         'title'      => 'BSc (Hons) Accounting & Finance',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'hnd-business-management' => [
         'department' => 'management',
+        'level'      => 'hnd', 
         'title'      => 'HND in Business (Business Management)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'hnd-accounting-finance' => [
         'department' => 'management',
+        'level' => 'hnd',
         'title'      => 'HND in Business (Accounting & Finance)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
@@ -98,16 +102,19 @@ return [
     ],
     'hnd-network-engineering' => [
         'department' => 'computing',
+        'level'      => 'hnd',
         'title'      => 'BTEC HND in Computing (Network Engineering)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'beng-software-engineering' => [
         'department' => 'computing',
+        'level' => 'top-up',
         'title'      => 'BEng (Hons) Software Engineering',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'foundation-diploma-it' => [
         'department' => 'computing',
+        'level'      => 'foundation',
         'title'      => 'Pearson BTEC International Level 3 Foundation Diploma in Information Technology',
         'tagline'    => 'The right place for your Higher Education!',
     ],
@@ -135,11 +142,13 @@ return [
         // ---------- General (no faculty shown on live site) ----------
     'hnd-applied-sciences-biotechnology' => [
         'department' => 'general',
+        'level'      => 'hnd',
         'title'      => 'BTEC HND in Applied Science (Biotechnology)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'dmie' => [
         'department' => 'general',
+        'level'      => 'diploma',
         'title'      => 'Diploma in Management, IT and English (DMIE)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
@@ -147,6 +156,7 @@ return [
         // ---------- New: Graduate Studies & International Programmes ----------
     'mba-international' => [
         'department' => 'management',
+        'level'      => 'postgraduate',
         'title'      => 'MBA International',
         'tagline'    => 'The right place for your Higher Education!',
     ],
@@ -167,16 +177,19 @@ return [
     ],
     'foundation-business' => [
         'department' => 'management',
+        'level'      => 'foundation',
         'title'      => 'Pearson BTEC Level 3 International Foundation Program for Higher Education in Business',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'hnd-travel-tourism' => [
         'department' => 'management',
+        'level'      => 'hnd',
         'title'      => 'BTEC HND in International Travel and Tourism Management',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'specialist-diploma-event-management' => [
         'department' => 'management',
+        'level'      => 'diploma',
         'title'      => 'Pearson BTEC International Level 3 Specialist Diploma in International Event Management and Marketing Studies',
         'tagline'    => 'The right place for your Higher Education!',
     ],
@@ -187,11 +200,13 @@ return [
     ],
     'hnd-software-engineering' => [
         'department' => 'computing',
+        'level'      => 'hnd',
         'title'      => 'BTEC HND in Computing (Software Engineering)',
         'tagline'    => 'The right place for your Higher Education!',
     ],
     'hnd-data-analytics' => [
         'department' => 'computing',
+        'level'      => 'hnd',
         'title'      => 'BTEC HND in Computing (Data Analytics)',
         'tagline'    => 'The right place for your Higher Education!',
     ],

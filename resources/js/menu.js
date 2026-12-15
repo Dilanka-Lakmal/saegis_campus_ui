@@ -50,17 +50,18 @@ const menuData = {
         ]
     },
     campus: {
-        label: "CAMPUS",
+        label: "LIFE AT SAEGIS",
         columns: [
-            { heading: "Life at Saegis", links: [{ label: "Life at Saegis", url: "#life" }, { label: "Clubs & Societies", url: "#clubs" }, { label: "Student Forum", url: "#forum" }] },
+            { heading: "Life at Saegis", links: [{ label: "News & Events", url: "#news-events" }, { label: "Clubs & Societies", url: "#clubs" }, { label: "Student Forum", url: "#forum" }] },
             { heading: "Student Support", links: [{ label: "Career Guidance", url: "#career-guidance" }, { label: "Student Services", url: "#student-services" }] },
-            { heading: "Global Opportunities", links: [{ label: "Study Abroad", url: "#study-abroad" }, { label: "International Opportunities", url: "#international" }] }
+            { heading: "Global Opportunities", links: [{ label: "International Opportunities", url: "#international" }] }
         ]
     },
+    studyAbroad: { label: "STUDY ABROAD", url: "https://saegis.ac.lk/studyabroad" },
     research: {
         label: "RESEARCH",
         columns: [
-            { heading: "Research", links: [{ label: "SIRC", url: "#sirc" }, { label: "SURS", url: "#surs" }] },
+            { heading: "Research", links: [{ label: "SURS", url: "#surs" }] },
             { heading: "Knowledge", links: [{ label: "Journals", url: "#journals" }, { label: "Publications", url: "#publications" }, { label: "Conferences", url: "#conferences" }] },
             { heading: "Research Community", links: [{ label: "Research Areas", url: "#research-areas" }, { label: "Researchers", url: "#researchers" }] }
         ]
@@ -68,9 +69,9 @@ const menuData = {
     resources: {
         label: "RESOURCES",
         columns: [
-            { heading: "Information", links: [{ label: "News & Events", url: "#news-events" }, { label: "FAQs", url: "#faqs" }, { label: "Downloads", url: "#downloads" }] },
-            { heading: "Academic", links: [{ label: "Academic Calendar", url: "#calendar" }, { label: "Library", url: "#library" }] },
-            { heading: "Students", links: [{ label: "Student Resources", url: "#student-resources" }, { label: "Student Portal", url: "#student-portal" }] }
+            { heading: "Information", links: [{ label: "FAQs", url: "#faqs" }, { label: "Downloads", url: "#downloads" }] },
+            { heading: "Academic", links: [{ label: "Academic Calendar", url: "#calendar" }] },
+            { heading: "Students", links: [{ label: "Student Resources", url: "#student-resources" }] }
         ]
     }
 };
@@ -86,7 +87,14 @@ document.addEventListener("DOMContentLoaded", function () {
     Object.entries(menuData).forEach(([key, menu]) => {
         const li = document.createElement("li");
         li.className = "nav-item";
-        
+
+        // Plain link (no dropdown)
+        if (menu.url) {
+            li.innerHTML = `<a href="${menu.url}" class="contact-link">${menu.label}</a>`;
+            desktopNav.appendChild(li);
+            return;
+        }
+
         const featureHtml = menu.feature ? createFeature(menu.feature) : "";
 
         li.innerHTML = `
@@ -119,6 +127,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (mobileNav) {
         let mobileHtml = `<ul class="mobile-menu-list">`;
         Object.entries(menuData).forEach(([key, menu]) => {
+            // Plain link (no dropdown)
+            if (menu.url) {
+                mobileHtml += `<li class="mobile-item"><a href="${menu.url}" class="mobile-direct-link">${menu.label}</a></li>`;
+                return;
+            }
+
             const mobileFeatureHtml = menu.feature ? `<div class="mobile-feature-wrapper">${createFeature(menu.feature)}</div>` : "";
 
             mobileHtml += `
@@ -180,7 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const isOpen = mobileNav.classList.toggle("open");
             mobileToggle.classList.toggle("active");
             mobileToggle.setAttribute("aria-expanded", isOpen);
-            
+
             // Toggle body class to hide hero text on mobile
             document.body.classList.toggle("mobile-menu-active", isOpen);
         });
