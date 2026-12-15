@@ -28,4 +28,29 @@ class CourseController extends Controller
             ],
         ]);
     }
-}
+
+
+
+        public function faqs(string $slug)
+    {
+        $base = resource_path('data/courses');
+        $courses = require $base . '/courses.php';
+
+        abort_unless(isset($courses[$slug]), 404);
+
+        return view('pages.courses.faqs', [
+            'slug' => $slug,
+            'course' => $courses[$slug],
+            'faqs' => (require $base . '/faqs.php')[$slug] ?? [],
+            'pageBanner' => [
+                'title' => $courses[$slug]['title'],
+                'subtitle' => 'Frequently asked questions',
+                'variant' => 'course',
+            ],
+        ]);
+    }
+
+
+
+
+    }
