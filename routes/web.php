@@ -8,8 +8,6 @@ use App\Http\Controllers\StaffController;
 use App\Models\HeroSlide;
 use App\Models\News;
 use App\Models\Testimonial;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InternationalProgrammeController;
 use App\Http\Controllers\CourseCategoryController;
@@ -31,24 +29,9 @@ Route::get('/', function () {
         ->orderBy('sort_order')
         ->get();
 
-    try {
-        $partners = Cache::remember('partners', 600, function () {
-            return Http::timeout(5)
-                ->withHeaders(['apikey' => config('services.supabase.key')])
-                ->get(config('services.supabase.url') . '/rest/v1/partners', [
-                    'select'    => '*',
-                    'is_active' => 'eq.true',
-                    'order'     => 'sort_order.asc',
-                ])
-                ->throw()
-                ->json();
-        });
-    } catch (\Throwable $e) {
-        report($e);
-        $partners = [];
-    }
+    
 
-    return view('home', compact('heroSlides', 'latestNews', 'testimonials', 'partners'));
+    return view('home', compact('heroSlides', 'latestNews', 'testimonials'));
 })->name('home');
 
 // Faculty pages
