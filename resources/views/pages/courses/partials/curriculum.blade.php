@@ -49,3 +49,9 @@
         </aside>
     </div>
 </section>
+
+
+
+<div class="course-faq-cta">
+    <a href="{{ route('courses.faqs', request()->route('slug')) }}" class="course-faq-btn">Frequently asked questions</a>
+</div>

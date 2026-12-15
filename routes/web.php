@@ -69,3 +69,6 @@ Route::get('/course-categories/{category}', [CourseCategoryController::class, 'd
 // 2. Click a Department Card -> Shows ONLY that Category's Courses in that Department
 Route::get('/course-categories/{category}/{department}', [CourseCategoryController::class, 'courses'])
     ->name('categories.department.courses');
+
+
+    Route::get('/courses/{slug}/faqs', [CourseController::class, 'faqs'])->name('courses.faqs');
