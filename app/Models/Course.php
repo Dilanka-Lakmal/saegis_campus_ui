@@ -20,7 +20,7 @@ class Course extends Model
     // Relationship to Course Category
     public function category()
     {
-        return $this->belongsTo(CourseCategory::class);
+        return $this->belongsTo(CourseCategory::class, 'category_id');
     }
 
     // Relationship to Semesters
