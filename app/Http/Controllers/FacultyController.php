@@ -53,18 +53,27 @@ class FacultyController extends Controller
     }
 
     public function international()
-    {
-        $courses = require resource_path('data/courses/courses.php');
-        $groups  = require resource_path('data/faculties/international-studies.php');
+{
+    $partners = require resource_path('data/faculties/international-partners.php');
 
-        return view('pages.faculties.international-programmes', [
-            'groups'     => array_map(fn ($slugs) => $this->cards($slugs, $courses), $groups),
-            'pageBanner' => [
-                'title'    => 'International Programmes',
-                'subtitle' => 'The right place for your Higher Education!',
-            ],
-        ]);
+    $cards = [];
+    foreach ($partners as $slug => $partner) {
+        $cards[] = [
+            'slug'      => $slug,
+            'title'     => $partner['title'],
+            'card_text' => $partner['card_text'] ?? '',
+            'image'     => $partner['image'] ?? null,
+        ];
     }
+
+    return view('pages.faculties.international-programmes', [
+        'cards'      => $cards,
+        'pageBanner' => [
+            'title'    => 'International Programmes',
+            'subtitle' => 'The right place for your Higher Education!',
+        ],
+    ]);
+}
 
     // Turns a list of slugs into card records; unknown slugs are skipped.
     private function cards(array $slugs, array $courses): array

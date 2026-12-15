@@ -4,9 +4,10 @@
 // 'courses' = course slugs; each course's level comes from courses.php.
 return [
     'pearson' => [
-        'title'    => 'Pearson Programmes',
-        'overview' => 'Programmes offered in partnership with Pearson. Replace with the text from the live site.',
-        'courses'  => [
+        'title'     => 'Pearson Programmes',
+        'card_text' => 'Foundation programmes, HNDs and diplomas awarded by Pearson (UK).',
+        'overview'  => 'Programmes offered in partnership with Pearson. Replace with the text from the live site.',
+        'courses'   => [
             'foundation-business',
             'foundation-diploma-it',
             'hnd-business-management',
@@ -21,13 +22,15 @@ return [
         ],
     ],
     'cccu' => [
-        'title'    => 'Canterbury Christ Church University Programmes',
-        'overview' => 'Programmes offered in partnership with Canterbury Christ Church University (UK). Replace with the text from the live site.',
-        'courses'  => [
+        'title'     => 'Canterbury Christ Church University Programmes',
+        'card_text' => 'Top-up degrees and postgraduate programmes with Canterbury Christ Church University (UK).',
+        'overview'  => 'Programmes offered in partnership with Canterbury Christ Church University (UK). Replace with the text from the live site.',
+        'courses'   => [
             'bsc-business-management',
             'bsc-accounting-finance',
             'beng-software-engineering',
             'mba-international',
         ],
     ],
+
 ];
