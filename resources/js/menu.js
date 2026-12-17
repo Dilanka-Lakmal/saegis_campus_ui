@@ -45,7 +45,7 @@ const menuData = {
         label: "ABOUT",
         columns: [
             { heading: "Saegis", links: [{ label: "Overview", url: "#about-saegis" }, { label: "Vision & Mission", url: "#vision-mission" }] },
-            { heading: "Leadership", links: [{ label: "Top Management", url: "#top-management" }, { label: "Governing Council", url: "#governing-council" }] },
+            { heading: "Leadership", links: [{ label: "Top Management", url: "/vicechancellor-message" }, { label: "Governing Council", url: "#governing-council" }] },
             { heading: "Academic Community", links: [{ label: "Key Academics", url: "#key-academics" }, { label: "Visiting Lecturers", url: "#visiting-lecturers" }] }
         ]
     },
