@@ -72,3 +72,9 @@ Route::get('/course-categories/{category}/{department}', [CourseCategoryControll
 
 
     Route::get('/courses/{slug}/faqs', [CourseController::class, 'faqs'])->name('courses.faqs');
+
+    Route::get('/vicechancellor-message', function () {
+    $leaders = require resource_path('data/top-management.php');
+
+    return view('pages.about.top-management', compact('leaders'));
+})->name('about.top-management');
