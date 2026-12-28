@@ -27,5 +27,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             HeroSlideSeeder::class,
         ]);
+
+        $this->call([
+        AdminUserSeeder::class,
+        ]);
     }
 }

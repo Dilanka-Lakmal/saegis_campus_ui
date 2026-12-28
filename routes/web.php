@@ -78,3 +78,24 @@ Route::get('/course-categories/{category}/{department}', [CourseCategoryControll
 
     return view('pages.about.top-management', compact('leaders'));
 })->name('about.top-management');
+
+
+
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+
+// =========================================================
+// ADMIN / CMS ROUTES
+// =========================================================
+Route::prefix('admin')->name('admin.')->group(function () {
+    // Public Admin Login Routes
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+    // Protected Admin Routes (Requires Login + is_admin = true)
+    Route::middleware('admin')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    });
+});
