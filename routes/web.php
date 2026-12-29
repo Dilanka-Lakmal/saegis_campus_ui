@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InternationalProgrammeController;
 use App\Http\Controllers\CourseCategoryController;
 
+use App\Http\Controllers\FaqController;
 
 // Homepage
 Route::get('/', function () {
@@ -70,5 +71,7 @@ Route::get('/course-categories/{category}', [CourseCategoryController::class, 'd
 Route::get('/course-categories/{category}/{department}', [CourseCategoryController::class, 'courses'])
     ->name('categories.department.courses');
 
-
+// FAQs
     Route::get('/courses/{slug}/faqs', [CourseController::class, 'faqs'])->name('courses.faqs');
+    Route::get('/faqs', [FaqController::class, 'index'])->name('faqs');
+    

@@ -69,7 +69,7 @@ const menuData = {
     resources: {
         label: "RESOURCES",
         columns: [
-            { heading: "Information", links: [{ label: "FAQs", url: "#faqs" }, { label: "Downloads", url: "#downloads" }] },
+            { heading: "Information", links: [{ label: "FAQs", url: "/faqs" }, { label: "Downloads", url: "#downloads" }] },
             { heading: "Academic", links: [{ label: "Academic Calendar", url: "#calendar" }] },
             { heading: "Students", links: [{ label: "Student Resources", url: "#student-resources" }] }
         ]
