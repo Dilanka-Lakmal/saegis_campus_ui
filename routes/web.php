@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InternationalProgrammeController;
 use App\Http\Controllers\CourseCategoryController;
 
+use App\Http\Controllers\FaqController;
 
 // Homepage
 Route::get('/', function () {
@@ -71,7 +72,12 @@ Route::get('/course-categories/{category}/{department}', [CourseCategoryControll
     ->name('categories.department.courses');
 
 
+// FAQs
     Route::get('/courses/{slug}/faqs', [CourseController::class, 'faqs'])->name('courses.faqs');
+    Route::get('/faqs', [FaqController::class, 'index'])->name('faqs');
+    
+
+    
 
     Route::get('/vicechancellor-message', function () {
     $leaders = require resource_path('data/top-management.php');
@@ -99,3 +105,4 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     });
 });
+
