@@ -174,8 +174,8 @@
             <div class="sidebar-section-label">Campus & Media</div>
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a href="#" class="nav-link disabled text-white-50">
-                        <i class="fas fa-images"></i> Hero Banners <span class="badge bg-secondary ms-auto" style="font-size:0.65rem;">Phase 5</span>
+                    <a href="{{ route('admin.hero-slides.index') }}" class="nav-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
+                    <i class="fas fa-images"></i> Hero Banners <span class="badge bg-secondary ms-auto" style="font-size:0.65rem;">Phase 5</span>
                     </a>
                 </li>
                 <li class="nav-item">

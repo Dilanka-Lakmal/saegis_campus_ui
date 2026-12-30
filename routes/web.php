@@ -90,6 +90,7 @@ Route::get('/course-categories/{category}/{department}', [CourseCategoryControll
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HeroSlideController;
 
 // =========================================================
 // ADMIN / CMS ROUTES
@@ -103,6 +104,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Hero Banners CRUD
+        Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
     });
 });
 
