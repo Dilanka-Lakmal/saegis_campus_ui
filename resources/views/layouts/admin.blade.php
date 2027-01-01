@@ -179,8 +179,8 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link disabled text-white-50">
-                        <i class="fas fa-newspaper"></i> News & Events <span class="badge bg-secondary ms-auto" style="font-size:0.65rem;">Phase 5</span>
+                    <a href="{{ route('admin.news.index') }}" class="nav-link {{ request()->routeIs('admin.news.*') ? 'active' : '' }}">
+                    <i class="fas fa-newspaper"></i> News & Events <span class="badge bg-secondary ms-auto" style="font-size:0.65rem;">Phase 5</span>
                     </a>
                 </li>
                 <li class="nav-item">

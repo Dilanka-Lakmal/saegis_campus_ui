@@ -91,6 +91,7 @@ Route::get('/course-categories/{category}/{department}', [CourseCategoryControll
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 
 // =========================================================
 // ADMIN / CMS ROUTES
@@ -107,6 +108,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Hero Banners CRUD
         Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
+        
+        // News & Events CRUD + Gallery Image Delete
+        Route::resource('news', AdminNewsController::class)->except(['show']);
+        Route::delete('news/{news}/images/{image}', [AdminNewsController::class, 'destroyImage'])
+            ->name('news.images.destroy');
     });
 });
 
